@@ -21,8 +21,8 @@ end
 
 minetest.register_privilege("creative", {
 	description = S("Allow player to use creative inventory"),
-	give_to_singleplayer = false,
-	give_to_admin = false,
+	give_to_singleplayer = true,
+	give_to_admin = true,
 	on_grant = update_sfinv,
 	on_revoke = update_sfinv,
 })
