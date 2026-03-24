@@ -192,7 +192,11 @@ function creative.register_tab(name, title, items)
 		on_player_receive_fields = function(self, player, context, fields)
 			local player_name = player:get_player_name()
 			local inv = player_inventory[player_name]
-			assert(inv)
+			if not inv then
+				creative.update_creative_inventory(player, context)
+				inv = player_inventory[player_name]
+			end
+			if not inv then return end
 
 			if fields.creative_clear then
 				inv.start_i = 0
